@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbleworks — a physics sandbox</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #dff3ff; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  #app { display: flex; flex-direction: column; height: 100%; }
+  #toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 10px; background: #22303c; color: #eef1f5; }
+  #toolbar .brand { font-weight: 800; font-size: 18px; margin-right: 8px; letter-spacing: 0.5px; }
+  #toolbar .brand span { color: #ffd94d; }
+  #toolbar button { border: 1px solid #4a5a68; background: #2f4150; color: #eef1f5; border-radius: 8px; padding: 7px 11px; font-size: 14px; cursor: pointer; }
+  #toolbar button:hover { background: #3d5568; }
+  #toolbar button.active { background: #2b7cd3; border-color: #2b7cd3; }
+  #toolbar button.preset { background: #4a6741; border-color: #4a6741; }
+  #toolbar button.preset:hover { background: #5a7d4f; }
+  #toolbar button.danger { background: #7a2e2e; border-color: #7a2e2e; }
+  #toolbar .sep { width: 1px; align-self: stretch; background: #4a5a68; margin: 0 4px; }
+  #toolbar label { font-size: 13px; color: #b9c4cd; display: flex; align-items: center; gap: 6px; }
+  #toolbar input[type="range"] { width: 110px; }
+  #wrap { flex: 1; position: relative; min-height: 0; }
+  #game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  #hintbar { display: flex; align-items: center; gap: 10px; padding: 6px 12px; background: #22303c; color: #b9c4cd; font-size: 13px; }
+  #hintbar kbd { background: #2f4150; border: 1px solid #4a5a68; border-radius: 4px; padding: 1px 6px; color: #eef1f5; font-family: inherit; }
+  /* Read aloud, never shown: the status line screen readers announce. */
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="toolbar">
+    <div class="brand">TUMBLE<span>WORKS</span></div>
+    <button data-tool="move" class="active" title="Drag parts (1)">Grab</button>
+    <button data-tool="beam" title="Join points with a beam (2)">Beam</button>
+    <button data-tool="ball" title="Drop a bouncy ball (3)">Ball</button>
+    <button data-tool="wheel" title="Drop a rolling wheel (4)">Wheel</button>
+    <button data-tool="rope" title="String a rope (5)">Rope</button>
+    <button data-tool="crate" title="Drop a crate (6)">Crate</button>
+    <button data-tool="pin" title="Pin a point in the air (7)">Pin</button>
+    <button data-tool="blast" title="Set off a blast (8)">Blast</button>
+    <button data-tool="erase" title="Remove a part (9)">Erase</button>
+    <div class="sep"></div>
+    <button data-preset="tower" class="preset" title="Build a tower">Tower</button>
+    <button data-preset="bridge" class="preset" title="Build a bridge">Bridge</button>
+    <button data-preset="car" class="preset" title="Build a car and a ramp">Car</button>
+    <button data-preset="catapult" class="preset" title="Build a catapult">Catapult</button>
+    <button data-preset="dominoes" class="preset" title="Line up dominoes">Dominoes</button>
+    <div class="sep"></div>
+    <button id="play-pause" title="Pause or resume (P)">Pause</button>
+    <button id="shake" title="Earthquake (Q)">Shake</button>
+    <button id="gust" title="Wind gust (W)">Gust</button>
+    <button id="reset" title="Fresh sandbox (R)">Reset</button>
+    <button id="clear" class="danger" title="Clear everything">Clear</button>
+    <button id="mute" title="Mute (M)">Mute</button>
+    <label>Gravity <input id="gravity" type="range" min="0" max="2" step="0.1" value="1"> <span id="gravity-val">1.0x</span></label>
+  </div>
+  <div id="wrap">
+    <canvas id="game" aria-label="Tumbleworks: a physics sandbox. Build towers, bridges and cars from beams, ropes, balls and wheels, then knock them down."></canvas>
+  </div>
+  <div id="hintbar">
+    <span id="hint">Grab: drag parts around.</span>
+    <span style="margin-left:auto"><kbd>1–9</kbd> tools · <kbd>Space</kbd> start · <kbd>P</kbd> pause · <kbd>R</kbd> reset · <kbd>Q</kbd> shake · <kbd>W</kbd> gust · <kbd>M</kbd> mute</span>
+  </div>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
